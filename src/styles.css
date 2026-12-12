@@ -1,0 +1,912 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Wedding invitation design system — "Lotus & Wine".
+ * Ivory paper, blush lotus pink, deep wine burgundy and a whisper of champagne gold,
+ * taken directly from the printed invitation.
+ */
+
+@theme inline {
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-names: "Pinyon Script", "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Cormorant Garamond", "Times New Roman", serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-rose: var(--rose);
+  --color-gold: var(--gold);
+  --color-ivory: var(--ivory);
+  --color-wine: var(--wine);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  --ivory: oklch(0.985 0.007 50);
+  --blush: oklch(0.94 0.028 5);
+  --blush-deep: oklch(0.88 0.05 8);
+  --rose: oklch(0.6 0.13 18);
+  --wine: oklch(0.42 0.13 20);
+  --gold: oklch(0.76 0.07 75);
+  --ink: oklch(0.2 0.045 18);
+
+  --background: var(--ivory);
+  --foreground: oklch(0.33 0.085 18);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.33 0.085 18);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.33 0.085 18);
+  --primary: var(--wine);
+  --primary-foreground: oklch(0.985 0.007 50);
+  --secondary: var(--blush);
+  --secondary-foreground: var(--wine);
+  --muted: oklch(0.96 0.014 20);
+  --muted-foreground: oklch(0.5 0.065 18);
+  --accent: var(--gold);
+  --accent-foreground: oklch(0.32 0.05 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.007 50);
+  --border: oklch(0.88 0.035 12);
+  --input: oklch(0.88 0.035 12);
+  --ring: var(--rose);
+  --chart-1: var(--wine);
+  --chart-2: var(--rose);
+  --chart-3: var(--gold);
+  --chart-4: var(--blush-deep);
+  --chart-5: var(--blush);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: oklch(0.33 0.085 18);
+  --sidebar-primary: var(--wine);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--blush);
+  --sidebar-accent-foreground: var(--wine);
+  --sidebar-border: oklch(0.88 0.035 12);
+  --sidebar-ring: var(--rose);
+
+  --gradient-cover: radial-gradient(
+      120% 80% at 50% 0%,
+      oklch(0.99 0.01 20) 0%,
+      var(--blush) 55%,
+      var(--blush-deep) 100%
+    );
+  --gradient-section-blush: linear-gradient(180deg, var(--ivory) 0%, var(--blush) 18%, var(--blush) 82%, var(--ivory) 100%);
+  --gradient-gold-line: linear-gradient(90deg, transparent, var(--gold), transparent);
+  --gradient-veil: linear-gradient(180deg, transparent 40%, color-mix(in oklab, var(--wine) 55%, transparent) 100%);
+  --shadow-card: 0 40px 80px -30px color-mix(in oklab, var(--wine) 45%, transparent),
+    0 10px 24px -12px color-mix(in oklab, var(--wine) 25%, transparent);
+  --shadow-soft: 0 24px 60px -28px color-mix(in oklab, var(--wine) 40%, transparent);
+  --shadow-pull: 0 -18px 40px -18px color-mix(in oklab, var(--wine) 40%, transparent);
+  --gradient-story-backdrop: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--blush) 55%, transparent) 0%,
+      color-mix(in oklab, var(--blush-deep) 70%, transparent) 100%
+    );
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--paper-grain);
+    color: var(--color-foreground);
+    font-family: var(--font-serif);
+    font-feature-settings: "lnum" 1, "pnum" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--blush-deep);
+    color: var(--wine);
+  }
+}
+
+/* ---------- Typography ---------- */
+@utility font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility font-names {
+  font-family: var(--font-names);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+@utility text-numeral {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Surfaces ---------- */
+@utility bg-cover-gradient {
+  background: var(--gradient-cover);
+}
+
+@utility bg-section-blush {
+  background: var(--gradient-section-blush);
+}
+
+@utility bg-paper {
+  background-color: var(--card);
+  background-image: var(--paper-grain);
+}
+
+@utility bg-paper-blush {
+  background-color: var(--blush);
+  background-image: var(--paper-grain);
+}
+
+@utility bg-story-scrim {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--ink) 62%, transparent) 0%,
+    transparent 20%,
+    transparent 48%,
+    color-mix(in oklab, var(--ink) 78%, transparent) 100%
+  );
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility gold-line {
+  height: 1px;
+  background: var(--gradient-gold-line);
+}
+
+@utility bg-veil {
+  background: var(--gradient-veil);
+}
+
+/* ---------- Invitation buttons ---------- */
+@utility btn-invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid var(--wine);
+  color: var(--wine);
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: transparent;
+  transition: background 0.5s ease, color 0.5s ease, transform 0.5s ease;
+  &:hover {
+    background: var(--wine);
+    color: var(--ivory);
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-invite-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid var(--wine);
+  background: var(--wine);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 0.5s ease, color 0.5s ease, transform 0.5s ease;
+  &:hover {
+    background: transparent;
+    color: var(--wine);
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-story {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.95em 1.3em;
+  border: 1px solid var(--wine);
+  color: var(--wine);
+  background: color-mix(in oklab, var(--card) 55%, transparent);
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.68em;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.5s ease, color 0.5s ease, transform 0.5s ease;
+  &:hover {
+    background: var(--wine);
+    color: var(--ivory);
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-story-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.95em 1.3em;
+  border: 1px solid var(--wine);
+  background: var(--wine);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.68em;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.5s ease, color 0.5s ease, transform 0.5s ease;
+  &:hover {
+    background: transparent;
+    color: var(--wine);
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Story viewer (pages after the cover) ---------- */
+.story-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--blush);
+}
+
+.story-frame {
+  --story-radius: 0px;
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .story-frame {
+    --story-radius: 18px;
+    height: min(94svh, 980px);
+    width: calc(min(94svh, 980px) * 9 / 16);
+  }
+}
+
+/* One "u" = 1% of a 9:16 frame's width, so pages scale and never need scrolling. */
+.story-page,
+.story-chrome {
+  --u: min(1cqw, 0.5625cqh);
+  font-size: calc(var(--u) * 4.2);
+}
+
+.story-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1700px;
+}
+
+.story-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.story-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--story-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.story-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Pre-mounted neighbour pages wait off-screen, so a turn never has to build a page mid-flip. */
+.story-leaf[data-role="idle"] {
+  visibility: hidden;
+}
+
+/* Freeze looping decorations where nobody can see them (behind the cover, on hidden or turning pages). */
+.story-shell[data-paused="true"] *,
+.story-leaf[data-role="idle"] *,
+.story-leaf[data-role="turn"] * {
+  animation-play-state: paused !important;
+}
+
+.story-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.story-shade-front,
+.story-shade-back,
+.story-under-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Light falls off toward the lifted edge of the turning page. */
+.story-shade-front {
+  background: linear-gradient(
+    270deg,
+    color-mix(in oklab, var(--ink) 70%, transparent) 0%,
+    color-mix(in oklab, var(--ink) 25%, transparent) 45%,
+    transparent 80%
+  );
+}
+
+.story-shade-back {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--ink) 60%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+.story-under-shadow {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--ink) 55%, transparent) 0%,
+    color-mix(in oklab, var(--ink) 20%, transparent) 60%,
+    transparent 100%
+  );
+}
+
+.story-chrome {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 20;
+  padding: max(0.8em, env(safe-area-inset-top)) 0.9em 0;
+  pointer-events: none;
+  transition: color 0.7s ease;
+}
+
+.story-chrome button {
+  pointer-events: auto;
+}
+
+.story-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: 0 -50%;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  color: var(--wine);
+  box-shadow: var(--shadow-soft);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  &:hover {
+    transform: scale(1.08);
+  }
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .story-arrow {
+    display: grid;
+  }
+}
+
+/* ---------- Cover (page 1): peony envelope ---------- */
+.cover-screen {
+  background: var(--blush);
+}
+
+.cover-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.cover-wallpaper-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% 50%, color-mix(in oklab, var(--ivory) 55%, transparent) 0%, transparent 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--blush) 35%, transparent), color-mix(in oklab, var(--blush-deep) 45%, transparent));
+}
+
+.cover-stage {
+  position: relative;
+  aspect-ratio: 780 / 1157;
+  height: min(84svh, calc((100vw - 2.5rem) * 1157 / 780));
+  container-type: inline-size;
+}
+
+.cover-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  background: var(--blush-deep);
+  box-shadow: var(--shadow-card);
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--rose) 30%, transparent) 0%,
+      color-mix(in oklab, var(--blush-deep) 25%, transparent) 60%
+    );
+  }
+}
+
+.cover-card {
+  position: absolute;
+  left: 5%;
+  top: 3.5%;
+  width: 90%;
+  height: 93%;
+  color: var(--wine);
+  text-align: center;
+  background-color: oklch(0.995 0.004 40);
+  background-image: var(--paper-grain);
+  box-shadow: 0 -1cqw 4cqw -1.5cqw color-mix(in oklab, var(--wine) 35%, transparent);
+  will-change: transform;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid var(--gold);
+  }
+  &::before {
+    inset: 2.4cqw;
+  }
+  &::after {
+    inset: 3.4cqw;
+    opacity: 0.45;
+  }
+  & > * {
+    position: absolute;
+    inset-inline: 0;
+    margin: 0;
+  }
+}
+
+.cover-card-logo {
+  left: 40% !important;
+  top: 6%;
+  width: 20%;
+}
+
+.cover-card-eyebrow {
+  top: 24%;
+  font-size: 2.3cqw;
+  letter-spacing: 0.34em;
+  color: var(--muted-foreground);
+}
+
+.cover-card-ceremony {
+  top: 27.5%;
+  font-size: 9cqw;
+  line-height: 1.3;
+}
+
+.cover-card-names {
+  top: 43%;
+  font-size: 10.5cqw;
+  line-height: 1.22;
+}
+
+.cover-card-amp {
+  font-size: 6.5cqw;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.cover-card-date {
+  top: 77%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  font-size: 4.6cqw;
+  letter-spacing: 0.3em;
+  & .gold-line {
+    width: 12cqw;
+  }
+}
+
+.cover-card-time {
+  top: 83.5%;
+  font-size: 3.4cqw;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+.cover-pocket {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 -1.2cqw 1.8cqw color-mix(in oklab, var(--wine) 28%, transparent));
+}
+
+.cover-pocket-frame {
+  stroke: var(--gold);
+}
+
+.cover-seal {
+  position: absolute;
+  left: calc(50% - 9.5cqw);
+  top: calc(57.4% - 9.5cqw);
+  width: 19cqw;
+  height: 19cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #fffdfb 0%, var(--ivory) 55%, var(--blush) 100%);
+  box-shadow:
+    0 0 0 0.5cqw #fffaf8,
+    0 0 0 0.85cqw var(--gold),
+    0 1.6cqw 3.2cqw -0.8cqw color-mix(in oklab, var(--wine) 45%, transparent);
+  & img {
+    position: relative;
+    width: 60%;
+  }
+}
+
+.cover-seal-ripple {
+  position: absolute;
+  inset: -0.85cqw;
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+}
+
+.cover-invite {
+  position: absolute;
+  inset-inline: 8%;
+  top: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--wine);
+  text-align: center;
+}
+
+.cover-invite-title {
+  font-size: 6.6cqw;
+  line-height: 1.2;
+}
+
+.cover-invite-guest {
+  max-width: 100%;
+  margin-top: 1cqw;
+  font-size: 8.4cqw;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cover-invite-line {
+  display: block;
+  width: 34cqw;
+  height: 1px;
+  margin-top: 1cqw;
+  background: var(--gradient-gold-line);
+}
+
+.cover-cta {
+  position: absolute;
+  inset-inline: 0;
+  top: 88.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4cqw;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.2cqw;
+  font-weight: 500;
+  color: var(--wine);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- Peony paper for story pages ---------- */
+.peony-paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ivory);
+  & > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      78% 62% at 50% 52%,
+      color-mix(in oklab, var(--ivory) 94%, transparent) 0%,
+      color-mix(in oklab, var(--ivory) 82%, transparent) 55%,
+      color-mix(in oklab, var(--ivory) 25%, transparent) 100%
+    );
+  }
+}
+
+.peony-paper[data-tint="blush"]::after {
+  background: radial-gradient(
+    78% 62% at 50% 52%,
+    color-mix(in oklab, oklch(0.975 0.015 10) 94%, transparent) 0%,
+    color-mix(in oklab, oklch(0.965 0.02 8) 80%, transparent) 55%,
+    color-mix(in oklab, var(--blush) 30%, transparent) 100%
+  );
+}
+
+/* Double gilt frame, like the border printed on a paper invitation */
+.gilt-frame {
+  position: absolute;
+  inset: 1.1em;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--gold) 85%, transparent);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.32em;
+    border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+  }
+}
+
+.gilt-corner {
+  position: absolute;
+  width: 1.6em;
+  height: 1.6em;
+  color: var(--gold);
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--wine) 0%,
+    var(--wine) 40%,
+    var(--gold) 50%,
+    var(--wine) 60%,
+    var(--wine) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+/* ---------- Falling petals ---------- */
+.petal {
+  position: absolute;
+  top: -8%;
+  display: block;
+  background: radial-gradient(circle at 30% 30%, var(--ivory), var(--blush-deep) 70%);
+  border-radius: 80% 0 80% 0;
+  opacity: 0.75;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(6vw, 50vh, 0) rotate(200deg);
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-4vw, 112vh, 0) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Gentle motion helpers ---------- */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+@utility animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@utility animate-sway {
+  animation: sway 7s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@utility animate-eq {
+  animation: eq 1s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@utility animate-ripple {
+  animation: ripple 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .text-shimmer {
+    animation: none;
+  }
+}
