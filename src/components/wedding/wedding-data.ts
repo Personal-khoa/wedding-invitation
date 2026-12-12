@@ -9,7 +9,7 @@ export const WEDDING = {
   weekday: "Chủ Nhật",
   lunar: "Tức ngày 19 tháng 11 năm Bính Ngọ",
   venue: {
-    hall: "Tại tư gia",
+    hall: "Tư Gia",
     name: "Thôn Câu Đông",
     address: ["Xã An Quang – Thành phố Hải Phòng"],
     mapUrl: "https://maps.app.goo.gl/64mQ4eRMJbGizDPf7",
